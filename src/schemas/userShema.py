@@ -6,10 +6,6 @@ from pydantic import (
 )
 
 class UserCreate(BaseModel):
-    name: str = Field(
-        ..., 
-        example="John Doe"
-    )
     email: EmailStr
     password: str = Field(
         ..., min_length=6
@@ -18,7 +14,6 @@ class UserCreate(BaseModel):
 
 class UserOut(BaseModel):
     id: int
-    name: str
     email: EmailStr
     role: str
     created_at: datetime
@@ -33,6 +28,6 @@ class TokenResponse(BaseModel):
     token_type: str = Field(
         default="bearer"
     )    
-    user_id = int
-    email = EmailStr
-    role = str    
+    user_id:int
+    email: EmailStr
+    role: str    

@@ -8,7 +8,7 @@ engine = create_engine(
     echo=False
 )
 
-Sessionmaker = sessionmaker(
+SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
     bind=engine

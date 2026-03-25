@@ -2,14 +2,17 @@ from passlib.context import CryptContext
 from passlib.exc import UnknownHashError
 from jose import JWTError, jwt
 from datetime import datetime, timedelta
-from fastapi.security import HTTPBearer, HTTPAuthCredentials
+from fastapi.security import OAuth2PasswordBearer
 from src.config.config import settings
 
 from src.excptions.custom_exceptions import AuthenticationException
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+pwd_context = CryptContext(
+    schemes=["argon2"],
+    deprecated="auto"
+)
 
-oauth2_scheme = HTTPBearer()
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
 def hash_password(password: str) -> str:
     return pwd_context.hash(password)

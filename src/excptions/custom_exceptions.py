@@ -1,11 +1,12 @@
 from pydantic import BaseModel
 from fastapi import HTTPException
+from typing import Optional
 
 class ErrorResponse(BaseModel):
 
     error_type : str
     message: str
-    details: str = None
+    details: Optional[str] = None
 
 
 
@@ -33,7 +34,7 @@ class AppHTTPException(HTTPException):
 
 class ValidationException(AppHTTPException):
 
-    def __init__(self, message: str, details: dict = None):
+    def __init__(self, message: str="Validation Error", details: list | str = None):
         super().__init__(
             status_code=422, 
             error_type="Validation Error", 
@@ -45,7 +46,7 @@ class ValidationException(AppHTTPException):
 
 class AuthenticationException(AppHTTPException):
 
-    def __init__(self, message: str, details: dict = None):
+    def __init__(self, message: str="Authentication Error", details: dict = None):
         super().__init__(
             status_code=401, 
             error_type="Authentication Error", 
@@ -57,7 +58,7 @@ class AuthenticationException(AppHTTPException):
 
 class AuthorizationException(AppHTTPException):
 
-    def __init__(self, message: str, details: dict = None):
+    def __init__(self, message: str="Authorization Error", details: dict = None):
         super().__init__(
             status_code=403, 
             error_type="Authorization Error", 
@@ -67,7 +68,7 @@ class AuthorizationException(AppHTTPException):
 
 class NotFoundException(AppHTTPException):
     
-    def __init__(self, message: str, details: dict = None):
+    def __init__(self, message: str="Not Found Error", details: dict = None):
         super().__init__(
             status_code=404, 
             error_type="Not Found Error", 
@@ -77,7 +78,7 @@ class NotFoundException(AppHTTPException):
 
 class conflictException(AppHTTPException):
 
-    def __init__(self, message: str, details: dict = None):
+    def __init__(self, message: str="Conflict Error", details: dict = None):
         super().__init__(
             status_code=409, 
             error_type="Conflict Error", 

@@ -19,14 +19,14 @@ class UserModel(Base):
         primary_key=True,
         index=True
     )
-    name = Column(
-        String,
-        nullable=False
-    )
     email = Column(
         String(255),
         unique=True,
         index=True,
+        nullable=False
+    )
+    password_hash = Column(
+        String(255),
         nullable=False
     )
     role = Column(
@@ -50,7 +50,7 @@ class UserModel(Base):
     )
 
     def __repr__(self):
-        return f"<UserModel(id={self.id}, name='{self.name}', email='{self.email}', role='{self.role}')>"
+        return f"<UserModel(id={self.id}, email='{self.email}', role='{self.role}')>"
 
 
 
