@@ -3,6 +3,12 @@ from dotenv import load_dotenv
 import os, sys
 from pathlib import Path
 
+
+"""
+This module contains the configuration settings for the application, 
+including database URL, secret key, and token expiration time.
+"""
+
 load_dotenv(
     Path(__file__).parent.parent.parent / ".env"
 )

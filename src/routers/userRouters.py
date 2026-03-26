@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
+from src.schemas.blogShema import BlogOut
 from src.schemas.userShema import UserCreate, UserOut, TokenResponse
 from src.models.userModel import UserModel
 from src.helpers.deps import get_db
@@ -15,8 +16,20 @@ router = APIRouter(
     tags=["Authentication"]
 )
 
+
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register_user(user_in: UserCreate, db: Session = Depends(get_db)):
+   
+   """"
+    User registration endpoint. Validates input, 
+    checks for existing user, 
+    and creates a new user in the database.
+    Args:
+        user_in (UserCreate): User registration data.
+        db (Session): Database session.
+    Returns:
+        UserOut: Registered user data.    
+   """
 
    EmailValidator.validate(user_in.email)
    PasswordValidator.validate(user_in.password)
@@ -27,19 +40,27 @@ def register_user(user_in: UserCreate, db: Session = Depends(get_db)):
      UserModel
    ).filter(UserModel.email == user_in.email).first()
    if existing_user:
-       logger.warning(f"User with email {user_in.email} already exists")
-       raise conflictException("User with this email already exists")
+       logger.warning(
+           f"User with email {user_in.email} already exists"
+       )
+       raise conflictException(
+           "User with this email already exists"
+       )
 
    try:
        user = UserModel(
            email=user_in.email,
-           password_hash=hash_password(user_in.password)
+           password_hash=hash_password(
+               user_in.password
+           )
        )
 
        db.add(user)
        db.commit()
        db.refresh(user)
-       logger.info(f"User registered successfully: {user.email} (ID: {user.id})")
+       logger.info(
+           f"User registered successfully: {user.email} (ID: {user.id})"
+       )
        return user
    except IntegrityError as e:
        logger.error(f"Database integrity error during registration: {e}")
@@ -51,7 +72,20 @@ def register_user(user_in: UserCreate, db: Session = Depends(get_db)):
 @router.post("/login", response_model=TokenResponse)
 def login_user(user_in: UserCreate, db: Session = Depends(get_db)):
 
-    logger.info(f"Attempting to log in user with email: {user_in.email}")
+    """
+    User login endpoint. Validates credentials 
+    and generates an access token.
+    
+    Args:
+        user_in (UserCreate): User login data.
+        db (Session): Database session.
+    Returns:
+        TokenResponse: Access token and user information.
+    """
+
+    logger.info(
+        f"Attempting to log in user with email: {user_in.email}"
+    )
 
     user = db.query(
         UserModel
@@ -59,15 +93,23 @@ def login_user(user_in: UserCreate, db: Session = Depends(get_db)):
         UserModel.email == user_in.email
     ).first()
     if not user:
-        logger.warning(f"Login failed: User with email {user_in.email} not found")
+        logger.warning(
+            f"Login failed: User with email {user_in.email} not found"
+        )
         raise AuthenticationException("Invalid email or password")
 
     if not verify_password(user_in.password, user.password_hash):
-        logger.warning(f"Login failed: Incorrect password for email {user_in.email}")
+        logger.warning(
+            f"Login failed: Incorrect password for email {user_in.email}"
+        )
         raise AuthenticationException("Invalid email or password")
 
-    access_token = create_access_token(data={"sub": str(user.email)})
-    logger.info(f"User logged in successfully: {user_in.email}")
+    access_token = create_access_token(
+        data={"user_id": str(user.id), "sub": str(user.email)}
+    )
+    logger.info(
+        f"User logged in successfully: {user_in.email}"
+    )
     return {
         "access_token": access_token,
         "token_type": "bearer", 
@@ -75,3 +117,4 @@ def login_user(user_in: UserCreate, db: Session = Depends(get_db)):
         "email": user.email,    
         "role": user.role
     }
+

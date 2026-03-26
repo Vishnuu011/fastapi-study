@@ -1,6 +1,14 @@
 import re
 from src.excptions.custom_exceptions import ValidationException
 
+
+"""
+This module contains validation classes for validating user input such as passwords and email addresses.
+The PasswordValidator class provides a method to validate password strength based on criteria such as length, 
+presence of uppercase and lowercase letters, digits, and special characters.
+The EmailValidator class provides a method to validate the format of email addresses using a regular expression.
+"""
+
 class PasswordValidator:
 
     @staticmethod

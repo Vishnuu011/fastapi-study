@@ -2,6 +2,16 @@ from datetime import datetime
 from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 
+
+"""
+This module defines the Pydantic models for handling blog-related data in the API.
+The BlogCreate model is used for validating the input data when creating a new blog post, ensuring that the title and content meet specified criteria.
+The BlogOut model is used for formatting the output data when returning blog post information, including fields such as id, title, slug, content, created_at, and updated_at.
+The PaginationParams model is used for validating pagination parameters when retrieving lists of blog posts, ensuring that the skip and limit values are within acceptable ranges.
+The PaginatedResponse model is used for formatting the output data when returning paginated lists of blog posts, including the total number of items, the list of items, and pagination metadata.
+The DeleteBlogResponse model is used for formatting the output data when a blog post is deleted, providing a success message and the details of the deleted blog post.
+"""
+
 class BlogCreate(BaseModel):
     title: str = Field(
         ...,

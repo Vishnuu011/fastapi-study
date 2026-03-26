@@ -2,6 +2,13 @@ from pydantic import BaseModel
 from fastapi import HTTPException
 from typing import Optional
 
+
+""""
+Custom exceptions for the application, including validation, authentication, authorization, not found, and conflict errors. 
+Each exception class inherits from a base AppHTTPException that formats the error response consistently.
+
+"""
+
 class ErrorResponse(BaseModel):
 
     error_type : str
@@ -20,13 +27,16 @@ class AppHTTPException(HTTPException):
             details: str = None
     ):
         self.status_code = status_code
+        self.error_type = error_type
+        self.message = message
+        self.details = details
         self.error_response = ErrorResponse(
-            error_type=error_type,
-            message=message,
-            details=details
+            error_type=self.error_type,
+            message=self.message,
+            details=self.details
         )
         super().__init__(
-            status_code=status_code, 
+            status_code=self.status_code, 
             detail=self.error_response.dict()
         )   
 
@@ -34,7 +44,7 @@ class AppHTTPException(HTTPException):
 
 class ValidationException(AppHTTPException):
 
-    def __init__(self, message: str="Validation Error", details: list | str = None):
+    def __init__(self, message: str="Validation Error", details: Optional[str] = None):
         super().__init__(
             status_code=422, 
             error_type="Validation Error", 
@@ -46,7 +56,7 @@ class ValidationException(AppHTTPException):
 
 class AuthenticationException(AppHTTPException):
 
-    def __init__(self, message: str="Authentication Error", details: dict = None):
+    def __init__(self, message: str="Authentication Error", details: Optional[str] = None):
         super().__init__(
             status_code=401, 
             error_type="Authentication Error", 
@@ -58,7 +68,7 @@ class AuthenticationException(AppHTTPException):
 
 class AuthorizationException(AppHTTPException):
 
-    def __init__(self, message: str="Authorization Error", details: dict = None):
+    def __init__(self, message: str="Authorization Error", details: Optional[str] = None):
         super().__init__(
             status_code=403, 
             error_type="Authorization Error", 
@@ -68,7 +78,7 @@ class AuthorizationException(AppHTTPException):
 
 class NotFoundException(AppHTTPException):
     
-    def __init__(self, message: str="Not Found Error", details: dict = None):
+    def __init__(self, message: str="Not Found Error", details: Optional[str] = None):
         super().__init__(
             status_code=404, 
             error_type="Not Found Error", 
@@ -78,10 +88,11 @@ class NotFoundException(AppHTTPException):
 
 class conflictException(AppHTTPException):
 
-    def __init__(self, message: str="Conflict Error", details: dict = None):
+    def __init__(self, message: str="Conflict Error", details: Optional[str] = None):
         super().__init__(
             status_code=409, 
             error_type="Conflict Error", 
             message=message, 
             details=details
         )                   
+        

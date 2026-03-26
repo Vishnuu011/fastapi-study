@@ -11,6 +11,14 @@ from sqlalchemy.orm import relationship
 from datetime import datetime
 from src.database.base import Base
 
+"""
+This module defines the BlogModel class, which represents the structure of the "blogs" table in the database.
+The BlogModel class inherits from the Base class defined in the database.base module, allowing it to
+be mapped to a database table using SQLAlchemy's ORM features. 
+The BlogModel class includes columns for id, title, slug, content, author_id, created_at, and updated_at, as well as a relationship to the UserModel class representing the author of the blog post. 
+The __repr__ method provides a string representation of the BlogModel instance for easier debugging and logging.
+"""
+
 
 class BlogModel(Base):
 

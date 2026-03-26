@@ -5,6 +5,15 @@ from pydantic import (
     Field
 )
 
+
+"""
+This module defines the Pydantic models for handling user-related data in the API.
+The UserCreate model is used for validating the input data when creating a new user, ensuring thatthe email and password meet specified criteria.
+The UserOut model is used for formatting the output data when returning user information, including fields such as id, email, role, created_at, and updated_at.
+The TokenResponse model is used for formatting the output data when returning an access token upon successful login, including the access token, token type, user ID, email, and role.
+"""
+
+
 class UserCreate(BaseModel):
     email: EmailStr
     password: str = Field(
