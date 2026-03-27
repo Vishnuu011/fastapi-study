@@ -5,3 +5,9 @@ passlib
 python-jose
 psycopg2
 argon2-cffi
+python-dotenv
+pytest
+pytest-asyncio
+pytest-cov
+httpx
+alembic
