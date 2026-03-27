@@ -3,7 +3,7 @@ uvicorn
 sqlalchemy
 passlib
 python-jose
-psycopg2
+psycopg2-binary
 argon2-cffi
 python-dotenv
 pytest
